@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linda's Script — Bible Quotes &amp; Reflections</title>
+  <link rel="stylesheet" href="me.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-text">Linda's Script</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="quotes">Bible Quotes</button>
+      <button class="nav-tab" data-tab="reflections">My Reflections</button>
+      <button class="nav-tab" data-tab="favorites">Favorites</button>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">Dark</button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">ScriptVerse</h1>
+      <p class="hero-subtitle">Daily Bible Quotes &amp; Personal Reflections</p>
+      <div class="hero-verse" id="heroVerse">
+        <p class="verse-text" id="dailyVerseText"></p>
+        <span class="verse-ref" id="dailyVerseRef"></span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="newVerseBtn">New Verse</button>
+        <button class="btn btn-secondary" id="heroReflectBtn">Reflect on This Verse</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== BIBLE QUOTES SECTION ===== -->
+  <section class="section" id="quotesSection">
+    <div class="container">
+      <h2 class="section-title">Bible Quotes</h2>
+      <p class="section-desc">Read a verse and click "Reflect" to write what you understand from it.</p>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" id="quoteSearch" placeholder="Search verses..." />
+        <button class="btn btn-small" id="searchBtn">Search</button>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="category-filters" id="categoryFilters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="love">Love</button>
+        <button class="filter-btn" data-category="faith">Faith</button>
+        <button class="filter-btn" data-category="strength">Strength</button>
+        <button class="filter-btn" data-category="hope">Hope</button>
+        <button class="filter-btn" data-category="wisdom">Wisdom</button>
+        <button class="filter-btn" data-category="peace">Peace</button>
+      </div>
+
+      <!-- Quotes Grid -->
+      <div class="quotes-grid" id="quotesGrid">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REFLECTIONS SECTION ===== -->
+  <section class="section hidden" id="reflectionsSection">
+    <div class="container">
+      <h2 class="section-title">My Reflections</h2>
+      <p class="section-desc">Write what you understand from the scriptures you read and keep your notes organized.</p>
+      <p class="sync-status" id="storageStatus"></p>
+
+      <!-- Quick Write Reflection Form -->
+      <form class="reflection-composer" id="quickReflectForm">
+        <h3 class="composer-heading">Write a New Reflection</h3>
+        <div class="composer-row">
+          <div class="form-group">
+            <label for="quickVerseSelect">Choose a Verse (optional)</label>
+            <select id="quickVerseSelect">
+              <option value="">Custom verse or topic...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quickTitle">Verse Reference / Title</label>
+            <input type="text" id="quickTitle" placeholder="e.g., John 3:16" required />
+          </div>
+          <div class="form-group">
+            <label for="quickCategory">Category</label>
+            <select id="quickCategory">
+              <option value="General">General</option>
+              <option value="love">Love</option>
+              <option value="faith">Faith</option>
+              <option value="strength">Strength</option>
+              <option value="hope">Hope</option>
+              <option value="wisdom">Wisdom</option>
+              <option value="peace">Peace</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="quickContent">What do you understand from this verse?</label>
+          <textarea id="quickContent" rows="4" placeholder="Share your personal understanding, takeaway, or lesson from this scripture..." required></textarea>
+        </div>
+        <p class="form-error hidden" id="quickReflectError"></p>
+        <div class="composer-actions">
+          <button type="submit" class="btn btn-small">Save Reflection</button>
+        </div>
+      </form>
+
+      <!-- Search Reflections -->
+      <div class="search-bar">
+        <input type="text" id="reflectionSearch" placeholder="Search your reflections..." />
+        <button class="btn btn-small" id="reflectionSearchBtn">Search</button>
+      </div>
+
+      <!-- Reflections Grid -->
+      <div class="reflections-grid" id="reflectionsGrid">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAVORITES SECTION ===== -->
+  <section class="section hidden" id="favoritesSection">
+    <div class="container">
+      <h2 class="section-title">Your Favorites</h2>
+      <p class="section-desc">Your saved Bible quotes in one place.</p>
+      <div class="quotes-grid" id="favoritesGrid">
+        <div class="empty-state" id="emptyFavorites">
+          <p>No favorites yet. Click "Save" on any quote to add it here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REFLECTION MODAL ===== -->
+  <div class="modal-overlay hidden" id="reflectModal">
+    <div class="modal modal-wide">
+      <button class="modal-close" id="reflectModalClose">&times;</button>
+      <h3 id="reflectModalHeading">Write Your Understanding</h3>
+      <div class="share-preview hidden" id="reflectVersePreview"></div>
+
+      <form class="reflect-form" id="reflectForm">
+        <div class="form-group">
+          <label for="reflectTitle">Verse Reference / Title</label>
+          <input type="text" id="reflectTitle" placeholder="e.g., Psalm 23:1" required />
+        </div>
+        <div class="form-group">
+          <label for="reflectCategory">Category</label>
+          <select id="reflectCategory">
+            <option value="General">General</option>
+            <option value="love">Love</option>
+            <option value="faith">Faith</option>
+            <option value="strength">Strength</option>
+            <option value="hope">Hope</option>
+            <option value="wisdom">Wisdom</option>
+            <option value="peace">Peace</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reflectContent">What do you understand from this verse?</label>
+          <textarea id="reflectContent" rows="5" placeholder="Write what this verse means to you..." required></textarea>
+        </div>
+        <p class="form-error hidden" id="reflectError"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="reflectCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-small" id="reflectSubmitBtn">Save Reflection</button>
+        </div>
+      </form>
+
+      <div class="existing-notes hidden" id="existingVerseNotes">
+        <h4>Your Saved Notes for This Verse</h4>
+        <div class="existing-notes-list" id="existingVerseNotesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SHARE MODAL ===== -->
+  <div class="modal-overlay hidden" id="shareModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3>Share This Verse</h3>
+      <div class="share-preview" id="sharePreview"></div>
+      <div class="share-buttons">
+        <button class="btn share-btn" data-share="copy">Copy</button>
+        <button class="btn share-btn" data-share="twitter">Twitter</button>
+        <button class="btn share-btn" data-share="whatsapp">WhatsApp</button>
+      </div>
+      <p class="copy-feedback hidden" id="copyFeedback">Copied to clipboard!</p>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Linda's Script &copy; 2026. All rights reserved. &middot; <a href="admin.html" class="footer-link">Admin Login</a></p>
+  </footer>
+
+  <script src="me.js"></script>
+</body>
+
+</html>

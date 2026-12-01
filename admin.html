@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Linda's Script</title>
+  <link rel="stylesheet" href="me.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html" class="brand-link">Linda's Script</a>
+      <span class="admin-pill">Admin</span>
+    </div>
+    <div class="admin-nav-actions">
+      <a href="index.html" class="nav-tab">Back to Site</a>
+      <button class="nav-tab hidden" id="adminLogoutBtn">Logout</button>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">Dark</button>
+    </div>
+  </nav>
+
+  <!-- ===== LOGIN VIEW ===== -->
+  <main class="login-page" id="loginSection">
+    <div class="login-card">
+      <h1>Admin Sign In</h1>
+      <p class="login-subtitle">Sign in to upload and manage Bible verses for Linda's Script.</p>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" autocomplete="username" placeholder="Enter admin username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter password" required />
+        </div>
+        <p class="form-error hidden" id="loginError"></p>
+        <button type="submit" class="btn btn-primary login-submit" id="loginSubmitBtn">Sign In</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== ADMIN DASHBOARD VIEW ===== -->
+  <section class="section hidden" id="dashboardSection">
+    <div class="container">
+      <h2 class="section-title">Upload &amp; Manage Bible Verses</h2>
+      <p class="section-desc">Signed in as <strong id="adminUserDisplay">admin</strong>. Changes sync directly to the database.</p>
+
+      <!-- Upload Single Verse Form -->
+      <form class="reflection-composer" id="adminVerseForm">
+        <h3 class="composer-heading" id="adminFormHeading">Upload New Bible Verse</h3>
+        <div class="admin-form-row">
+          <div class="form-group">
+            <label for="adminVerseRef">Verse Reference</label>
+            <input type="text" id="adminVerseRef" placeholder="e.g., Romans 8:28" required />
+          </div>
+          <div class="form-group">
+            <label for="adminVerseCategory">Category</label>
+            <select id="adminVerseCategory">
+              <option value="love">Love</option>
+              <option value="faith">Faith</option>
+              <option value="strength">Strength</option>
+              <option value="hope">Hope</option>
+              <option value="wisdom">Wisdom</option>
+              <option value="peace">Peace</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="adminVerseText">Verse Text</label>
+          <textarea id="adminVerseText" rows="3" placeholder="Enter the Bible verse text..." required></textarea>
+        </div>
+        <p class="form-error hidden" id="adminVerseError"></p>
+        <p class="form-success hidden" id="adminVerseSuccess"></p>
+        <div class="composer-actions">
+          <button type="button" class="btn btn-outline hidden" id="adminCancelEditBtn">Cancel Edit</button>
+          <button type="submit" class="btn btn-small" id="adminSubmitBtn">Upload Verse</button>
+        </div>
+      </form>
+
+      <!-- Bulk File Upload -->
+      <div class="admin-bulk-card">
+        <div>
+          <h3>Bulk Upload from File</h3>
+          <p class="bulk-hint">
+            Upload a <code>.json</code> file (array of <code>{"ref", "category", "text"}</code>) or a <code>.txt</code> file (one verse per line: <code>Reference | category | text</code>).
+          </p>
+        </div>
+        <div class="bulk-upload-controls">
+          <input type="file" id="adminFileInput" accept=".json,.txt" />
+          <button type="button" class="btn btn-small" id="adminUploadFileBtn">Import File</button>
+        </div>
+      </div>
+
+      <!-- Manage Existing Verses -->
+      <div class="admin-manage-header">
+        <h3>All Bible Verses (<span id="adminVerseCount">0</span>)</h3>
+        <div class="search-bar admin-search-bar">
+          <input type="text" id="adminVerseSearch" placeholder="Filter verses..." />
+        </div>
+      </div>
+
+      <div class="admin-verses-list" id="adminVersesList">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Linda's Script Admin &copy; 2026</p>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>
